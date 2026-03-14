@@ -2,22 +2,18 @@ const audio = document.getElementById('bgMusic');
 const statusText = document.getElementById('status');
 
 function openAndPlay() {
-    // খাম খোলার অ্যানিমেশন
     document.getElementById('envelope').classList.toggle('open');
-    
-    // গান প্লে করা (ইউজার ক্লিক করার সাথে সাথে ব্রাউজার এটি অ্যালাউ করবে)
     if (audio.paused) {
         audio.play().then(() => {
-            statusText.innerText = "🎵 Now Playing: Mubarak Eid Mubarak";
+            statusText.innerText = "🎵 Now Playing: Eid Mubarak";
         }).catch(err => {
-            console.log("Error playing music: ", err);
-            statusText.innerText = "Click again to play music!";
+            console.log("Music error: ", err);
         });
     }
 }
 
 function showSalami(e) {
-    e.stopPropagation(); // যাতে খাম বন্ধ না হয়
+    e.stopPropagation();
     document.getElementById('salamiModal').style.display = 'flex';
 }
 
@@ -27,12 +23,15 @@ function giveSalami(amount) {
     const takaImg = document.getElementById('takaImg');
     const takaText = document.getElementById('takaText');
 
+    // Niche ami reliable image link diyechi
     let imgUrl = "";
-    if(amount === 1000) imgUrl = "https://upload.wikimedia.org/wikipedia/en/2/29/1000_Taka_Note_Front.jpg";
-    if(amount === 500) imgUrl = "https://upload.wikimedia.org/wikipedia/en/4/43/500_Taka_Note_Front.jpg";
-    if(amount === 200) imgUrl = "https://upload.wikimedia.org/wikipedia/commons/e/e0/Bangladesh_200_Taka_Note_Front.jpg";
+    if(amount === 1000) imgUrl = "https://i.ibb.co/XfRk9Y0/1000taka.jpg"; 
+    if(amount === 500) imgUrl = "https://i.ibb.co/mS7S8Gq/500taka.jpg";
+    if(amount === 200) imgUrl = "https://i.ibb.co/0Ym6YmY/200taka.jpg";
 
     takaImg.src = imgUrl;
-    takaText.innerText = "Eid Salami " + amount + " Taka!";
+    takaText.innerText = "Congratulations! Apni " + amount + " taka Eid salami peyechhen! 🧧";
+    
+    // Taka Modal dekhano
     takaModal.style.display = 'flex';
 }
